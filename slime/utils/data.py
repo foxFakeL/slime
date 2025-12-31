@@ -159,7 +159,7 @@ class Dataset:
                 Sample(
                     prompt=prompt,
                     label=data[label_key] if label_key is not None else None,
-                    metadata=metadata,
+                    metadata={**metadata, "dataset_original_index": len(self.origin_samples)},
                 )
             )
 

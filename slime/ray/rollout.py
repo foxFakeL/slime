@@ -271,7 +271,7 @@ class RolloutManager:
 
         if "teacher_log_probs" in samples[0].__dict__:
             train_data["teacher_log_probs"] = [sample.teacher_log_probs for sample in samples]
-
+        train_data["dataset_original_index"] =[sample.metadata["dataset_original_index"] for sample in samples]
         return train_data
 
     def set_train_parallel_config(self, config: dict):
@@ -311,6 +311,7 @@ class RolloutManager:
                 "rollout_routed_experts",
                 "prompt",
                 "teacher_log_probs",
+                "dataset_original_index"
             ]:
                 if key not in data:
                     continue

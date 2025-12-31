@@ -12,6 +12,8 @@ pkill -9 python
 
 set -ex
 
+BASE_FOLDER=/cnic/data/liuql/slime_install/slime
+
 # if base folder not set raise error
 if [ -z "${BASE_FOLDER}" ]; then
   echo "BASE_FOLDER is not set. Please set it to the base directory of your checkpoints."
@@ -167,7 +169,7 @@ wait
 # Build the runtime environment JSON with proper variable substitution
 RUNTIME_ENV_JSON="{
   \"env_vars\": {
-    \"PYTHONPATH\": \"/root/Megatron-LM/\",
+    \"PYTHONPATH\": \"/cnic/data/liuql/slime_install/Megatron-LM/\",
     \"CUDA_DEVICE_MAX_CONNECTIONS\": \"1\",
     \"NCCL_NVLS_ENABLE\": \"${HAS_NVLINK}\",
     \"no_proxy\": \"${no_proxy}\",
